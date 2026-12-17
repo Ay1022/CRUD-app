@@ -38,6 +38,7 @@ function startEdit(post) {
   authorInput.value = post.author;
   titleInput.value = post.title;
   textInput.value = post.text;
+  updateTextCount();
   // TODO Step 6: call updateTextCount()
   titleInput.focus();
 }
@@ -48,7 +49,7 @@ function resetForm() {
   submitButton.textContent = "Publish";
   cancelButton.hidden = true;
   authorInput.disabled = false;
-
+  updateTextCount();
   authorInput.value = localStorage.getItem("newsAuthor") || "";
   titleInput.value = "";
   textInput.value = "";
@@ -57,7 +58,11 @@ function resetForm() {
 }
 
 function updateTextCount() {
+  textCount.textContent = `${textInput.value.length} / ${textInput.maxLength}`
+
+
   // TODO: textCount.textContent = "120 / 500" (the length of the text and textInput.maxLength)
+
 }
 
 async function renamePost(post) {

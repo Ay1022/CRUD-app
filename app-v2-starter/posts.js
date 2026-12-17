@@ -17,7 +17,14 @@ function createButton(text, className, onClick) {
 function createPost(post) {
   const item = document.createElement("li");
   const date = new Date(post.createdAt).toLocaleString();
+
   const info = createElement("small", post.author + " · " + date);
+  if (post.updatedAt !== post.createdAt){
+    const editingSpan = createElement("span", " . edited")
+    editingSpan.classList.add('edited')
+    info.append(editingSpan)
+  }
+
 
   // TODO Step 4: if post.updatedAt is not the same as post.createdAt,
   // add a <span class="edited"> with the text " · edited" to info.
@@ -51,6 +58,7 @@ function renderPosts(posts) {
 
   // TODO Step 3: set countBox.textContent to "Showing 3 of 12 posts".
   // 3 is posts.length, 12 is allPosts.length. If allPosts is empty, use "".
+  countBox.textContent = allPosts.length ?  `Showing ${posts.length} of ${allPosts.length}`: "";
 
   posts.forEach((post) => list.append(createPost(post)));
 }
@@ -61,11 +69,24 @@ function getVisiblePosts() {
 
   // TODO Step 1: keep only the posts whose title includes the search text.
   // Use searchInput.value, trim() and toLowerCase() on both sides.
+  posts = posts.filter(post => {
+    const titleTrime = post.title.trim().toLowerCase();
+    const trimValue = searchInput.value.trim().toLowerCase();
+
+   return  titleTrime.includes(trimValue);
+  });
 
   // TODO Step 2: sort the posts by createdAt. The value of sortSelect is "newest" or "oldest".
+posts.sort((a,b)=>{
+  if (sortSelect.value === 'newest'){return new Date(b.createdAt) - new Date(a.createdAt)}
+  else if(sortSelect.value === 'oldest'){ return new Date(a.createdAt) - new Date(b.createdAt)}
+})
 
   // TODO Step 3: if mineInput.checked, keep only the posts with a key in getKeys().
-
+  if (mineInput.checked ){
+  posts = posts.filter(p => getKeys()[p.id] 
+  );
+  }
   return posts;
 }
 
